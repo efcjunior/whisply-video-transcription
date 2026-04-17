@@ -328,3 +328,105 @@ whisply run \
 
 - Whisply GitHub: <https://github.com/tsmdt/whisply>
 - Whisply PyPI: <https://pypi.org/project/whisply/>
+
+## 11. How to Ask an AI Assistant to Run This Tutorial
+
+If you want an AI coding assistant to help you install `whisply` and transcribe a video, you can ask it to follow this tutorial step by step.
+
+You can also download or clone this repository:
+
+```bash
+git clone https://github.com/efcjunior/whisply-video-transcription.git
+cd whisply-video-transcription
+```
+
+The tutorial is available in the `README.md` file.
+
+### Prompt 1: Ask the AI to Read the Tutorial
+
+Use this when you want the AI assistant to inspect the repository and understand the instructions before doing anything:
+
+```text
+Please follow the README.md tutorial from this repository:
+https://github.com/efcjunior/whisply-video-transcription.git
+
+Read the tutorial and explain the installation and transcription workflow before running commands.
+```
+
+### Prompt 2: Ask the AI to Install Whisply Only
+
+Use this when you only want the AI assistant to prepare the environment:
+
+```text
+Please follow the README.md tutorial from this repository:
+https://github.com/efcjunior/whisply-video-transcription.git
+
+Install whisply in a local Python virtual environment and create the whisply shortcut command.
+
+Do not transcribe any video yet.
+```
+
+### Prompt 3: Ask the AI to Convert a Video to WAV Only
+
+Use this when `whisply` is already installed and you only need to prepare the audio file:
+
+```text
+Using the whisply-video-transcription README.md tutorial, convert this video to WAV using ffmpeg:
+/path/to/my/video.webm
+
+Save the WAV file next to the original video.
+```
+
+### Prompt 4: Ask the AI to Transcribe an Existing WAV File
+
+Use this when you already have a `.wav` file and only want the transcription:
+
+```text
+Using the whisply-video-transcription README.md tutorial, transcribe this WAV file:
+/path/to/my/audio.wav
+
+Save the TXT and JSON outputs in:
+/path/to/transcriptions
+
+Use the medium model first. If there is a memory error, retry with the small model.
+```
+
+### Prompt 5: Ask the AI to Run the Full Workflow
+
+Use this when you want the AI assistant to do everything in one pass:
+
+```text
+Please follow the README.md tutorial from this repository:
+https://github.com/efcjunior/whisply-video-transcription.git
+
+Install whisply if needed, convert my video to WAV using ffmpeg, and transcribe it to TXT and JSON.
+
+My video file is located at:
+/path/to/my/video.webm
+
+Save the output files in:
+/path/to/transcriptions
+
+Use the medium model first. If there is a memory error, retry with the small model.
+```
+
+### Prompt 6: Ask the AI to Troubleshoot an Error
+
+Use this when a command failed and you want the AI assistant to diagnose the problem:
+
+```text
+I tried to follow the whisply-video-transcription README.md tutorial, but I got this error:
+
+<paste the error message here>
+
+Please diagnose the issue and suggest the safest fix.
+```
+
+Before running commands, the AI assistant should:
+
+- Check if `ffmpeg` is installed.
+- Check if Python and `venv` are available.
+- Create or reuse a local `whisply` virtual environment.
+- Convert the input video to `.wav`.
+- Run `whisply` on the generated `.wav` file.
+- Confirm where the `.txt` and `.json` files were saved.
