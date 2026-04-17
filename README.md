@@ -430,7 +430,7 @@ Save the WAV file next to the original video.
 
 ### Prompt 4: Ask the AI to Convert an Audio File to WAV Only
 
-Use this when `whisply` is already installed and you only need to prepare an audio file:
+Use this when `whisply` is already installed, and you only need to prepare an audio file:
 
 ```text
 Using the whisply-video-transcription README.md tutorial, convert this audio file to WAV using ffmpeg:
@@ -493,7 +493,7 @@ Use the medium model first. If there is a memory error, retry with the small mod
 
 ### Prompt 8: Ask the AI to Troubleshoot an Error
 
-Use this when a command failed and you want the AI assistant to diagnose the problem:
+Use this when a command failed, and you want the AI assistant to diagnose the problem:
 
 ```text
 I tried to follow the whisply-video-transcription README.md tutorial, but I got this error:
@@ -508,6 +508,6 @@ Before running commands, the AI assistant should:
 - Check if `ffmpeg` is installed.
 - Check if Python and `venv` are available.
 - Create or reuse a local `whisply` virtual environment.
-- Convert the input audio or video file to `.wav`, when needed.
+- Convert the input audio or video file to `.wav` when needed.
 - Run `whisply` on the generated `.wav` file.
 - Confirm where the `.txt` and `.json` files were saved.
