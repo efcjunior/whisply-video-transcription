@@ -1,11 +1,11 @@
-# Whisply Installation and Video Transcription Tutorial
+# Whisply Installation and Audio/Video Transcription Tutorial
 
-This tutorial explains how to install `whisply` on Linux and how to transcribe video files into `.txt` and `.json` outputs.
+This tutorial explains how to install `whisply` on Linux and how to transcribe audio and video files into `.txt` and `.json` outputs.
 
 The recommended workflow is:
 
 1. Install `whisply` in a local Python virtual environment.
-2. Convert the video file to `.wav` using `ffmpeg`.
+2. Convert the audio or video file to `.wav` using `ffmpeg`, when needed.
 3. Run `whisply` on the `.wav` file.
 4. Use the generated `.txt` and `.json` transcription files.
 
@@ -147,11 +147,11 @@ Test the command:
 whisply --help
 ```
 
-## 4. Convert a Video File to WAV
+## 4. Convert an Audio or Video File to WAV
 
-Some video formats may not be accepted directly by `whisply`. A reliable approach is to first convert the video to `.wav`.
+Some audio and video formats may not be accepted directly by `whisply`. A reliable approach is to first convert the file to `.wav`.
 
-Generic command:
+Generic command for video files:
 
 ```bash
 ffmpeg -y \
@@ -163,7 +163,7 @@ ffmpeg -y \
   "/path/to/output-audio.wav"
 ```
 
-Example:
+Video example:
 
 ```bash
 ffmpeg -y \
@@ -175,14 +175,38 @@ ffmpeg -y \
   "$HOME/Videos/meeting.wav"
 ```
 
+Generic command for audio files:
+
+```bash
+ffmpeg -y \
+  -i "/path/to/input-audio.m4a" \
+  -acodec pcm_s16le \
+  -ar 16000 \
+  -ac 1 \
+  "/path/to/output-audio.wav"
+```
+
+Audio example:
+
+```bash
+ffmpeg -y \
+  -i "$HOME/Audios/interview.m4a" \
+  -acodec pcm_s16le \
+  -ar 16000 \
+  -ac 1 \
+  "$HOME/Audios/interview.wav"
+```
+
 What these options mean:
 
 - `-y`: overwrite the output file if it already exists.
 - `-i`: input file.
-- `-vn`: ignore the video stream and extract audio only.
+- `-vn`: ignore the video stream and extract audio only. Use it for video inputs.
 - `-acodec pcm_s16le`: create a standard WAV audio file.
 - `-ar 16000`: set the audio sample rate to 16 kHz.
 - `-ac 1`: convert audio to mono.
+
+If your audio file is already supported by `whisply`, such as `.wav` or `.mp3`, you can skip the conversion step and transcribe it directly.
 
 ## 5. Transcribe WAV to TXT and JSON
 
@@ -217,6 +241,15 @@ whisply run \
   -m small
 ```
 
+You can also transcribe a supported audio file directly:
+
+```bash
+whisply run \
+  -f "$HOME/Audios/interview.mp3" \
+  -o "$HOME/Transcriptions" \
+  -m medium
+```
+
 ## 6. Expected Output
 
 `whisply` creates a folder inside the output directory.
@@ -244,7 +277,7 @@ The `.txt` file contains the readable transcription.
 
 The `.json` file contains structured transcription data.
 
-## 7. Full Example
+## 7. Full Video Example
 
 ```bash
 mkdir -p "$HOME/Transcriptions"
@@ -263,7 +296,25 @@ whisply run \
   -m medium
 ```
 
-## 8. Optional: Start the Browser App
+## 8. Full Audio Example
+
+```bash
+mkdir -p "$HOME/Transcriptions"
+
+ffmpeg -y \
+  -i "$HOME/Audios/interview.m4a" \
+  -acodec pcm_s16le \
+  -ar 16000 \
+  -ac 1 \
+  "$HOME/Audios/interview.wav"
+
+whisply run \
+  -f "$HOME/Audios/interview.wav" \
+  -o "$HOME/Transcriptions" \
+  -m medium
+```
+
+## 9. Optional: Start the Browser App
 
 If you installed the app extra:
 
@@ -279,7 +330,7 @@ It usually looks like:
 http://127.0.0.1:7860
 ```
 
-## 9. Useful Troubleshooting
+## 10. Useful Troubleshooting
 
 If the command `whisply` is not found, reload your shell configuration:
 
@@ -324,14 +375,14 @@ whisply run \
   -d cpu
 ```
 
-## 10. References
+## 11. References
 
 - Whisply GitHub: <https://github.com/tsmdt/whisply>
 - Whisply PyPI: <https://pypi.org/project/whisply/>
 
-## 11. How to Ask an AI Assistant to Run This Tutorial
+## 12. How to Ask an AI Assistant to Run This Tutorial
 
-If you want an AI coding assistant to help you install `whisply` and transcribe a video, you can ask it to follow this tutorial step by step.
+If you want an AI coding assistant to help you install `whisply` and transcribe an audio or video file, you can ask it to follow this tutorial step by step.
 
 You can also download or clone this repository:
 
@@ -377,12 +428,23 @@ Using the whisply-video-transcription README.md tutorial, convert this video to 
 Save the WAV file next to the original video.
 ```
 
-### Prompt 4: Ask the AI to Transcribe an Existing WAV File
+### Prompt 4: Ask the AI to Convert an Audio File to WAV Only
 
-Use this when you already have a `.wav` file and only want the transcription:
+Use this when `whisply` is already installed and you only need to prepare an audio file:
 
 ```text
-Using the whisply-video-transcription README.md tutorial, transcribe this WAV file:
+Using the whisply-video-transcription README.md tutorial, convert this audio file to WAV using ffmpeg:
+/path/to/my/audio.m4a
+
+Save the WAV file next to the original audio file.
+```
+
+### Prompt 5: Ask the AI to Transcribe an Existing Audio File
+
+Use this when you already have a `.wav`, `.mp3`, or another supported audio file and only want the transcription:
+
+```text
+Using the whisply-video-transcription README.md tutorial, transcribe this audio file:
 /path/to/my/audio.wav
 
 Save the TXT and JSON outputs in:
@@ -391,7 +453,7 @@ Save the TXT and JSON outputs in:
 Use the medium model first. If there is a memory error, retry with the small model.
 ```
 
-### Prompt 5: Ask the AI to Run the Full Workflow
+### Prompt 6: Ask the AI to Run the Full Video Workflow
 
 Use this when you want the AI assistant to do everything in one pass:
 
@@ -410,7 +472,26 @@ Save the output files in:
 Use the medium model first. If there is a memory error, retry with the small model.
 ```
 
-### Prompt 6: Ask the AI to Troubleshoot an Error
+### Prompt 7: Ask the AI to Run the Full Audio Workflow
+
+Use this when you want the AI assistant to prepare and transcribe an audio file in one pass:
+
+```text
+Please follow the README.md tutorial from this repository:
+https://github.com/efcjunior/whisply-video-transcription.git
+
+Install whisply if needed, convert my audio file to WAV using ffmpeg if needed, and transcribe it to TXT and JSON.
+
+My audio file is located at:
+/path/to/my/audio.m4a
+
+Save the output files in:
+/path/to/transcriptions
+
+Use the medium model first. If there is a memory error, retry with the small model.
+```
+
+### Prompt 8: Ask the AI to Troubleshoot an Error
 
 Use this when a command failed and you want the AI assistant to diagnose the problem:
 
@@ -427,6 +508,6 @@ Before running commands, the AI assistant should:
 - Check if `ffmpeg` is installed.
 - Check if Python and `venv` are available.
 - Create or reuse a local `whisply` virtual environment.
-- Convert the input video to `.wav`.
+- Convert the input audio or video file to `.wav`, when needed.
 - Run `whisply` on the generated `.wav` file.
 - Confirm where the `.txt` and `.json` files were saved.
